@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Waste Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232563eb' stroke-width='2'%3E%3Cpath d='M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14'/%3E%3C/svg%3E" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v5M14 11v5" />
+        </svg>
+      </div>
+      <div>
+        <h1>Smart Waste Dashboard</h1>
+        <p class="subtitle">Touchless dustbin &middot; live monitoring</p>
+      </div>
+    </div>
+    <div class="topbar-status">
+      <span class="pill pill-neutral" id="pill-backend" title="Backend API status">
+        <span class="dot"></span> Backend: connecting…
+      </span>
+      <span class="pill pill-neutral" id="pill-device" title="ESP32 device status">
+        <span class="dot"></span> ESP32: unknown
+      </span>
+      <span class="updated" id="last-updated">--:--:--</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="overview" aria-label="Overview">
+      <article class="card stat-card">
+        <p class="stat-label">Garbage Level</p>
+        <div class="stat-value"><span id="stat-percentage">--</span><span class="stat-unit">%</span></div>
+        <div class="progress"><div class="progress-fill" id="stat-progress"></div></div>
+        <p class="stat-foot" id="stat-foot">Waiting for data…</p>
+      </article>
+
+      <article class="card stat-card">
+        <p class="stat-label">Garbage Status</p>
+        <div class="stat-value"><span class="badge badge-gray" id="stat-status">—</span></div>
+        <p class="stat-foot" id="stat-status-note">No reading yet</p>
+      </article>
+
+      <article class="card stat-card">
+        <p class="stat-label">Lid Status</p>
+        <div class="stat-value"><span class="badge badge-gray" id="stat-lid">—</span></div>
+        <p class="stat-foot" id="stat-lid-note">Automatic operation</p>
+      </article>
+
+      <article class="card stat-card">
+        <p class="stat-label">ESP32 Connection</p>
+        <div class="stat-value"><span class="badge badge-gray" id="stat-online">—</span></div>
+        <p class="stat-foot" id="stat-online-note">Last seen: —</p>
+      </article>
+    </section>
+
+    <section class="panels">
+      <article class="card bin-card">
+        <h2>Dustbin</h2>
+        <div class="bin-scene">
+          <div class="bin">
+            <div class="bin-lid" id="bin-lid"></div>
+            <div class="bin-body">
+              <div class="bin-fill level-low" id="bin-fill">
+                <span class="bin-pct" id="bin-pct">0%</span>
+              </div>
+              <div class="bin-grid" aria-hidden="true"></div>
+            </div>
+            <div class="bin-base"></div>
+          </div>
+        </div>
+        <p class="bin-caption" id="bin-caption">Fill level updates automatically from sensor readings.</p>
+      </article>
+
+      <article class="card">
+        <h2>Lid Monitoring</h2>
+        <ul class="info-list">
+          <li><span class="info-label">Lid</span><span class="info-value"><span class="badge badge-gray" id="lid-value">—</span></span></li>
+          <li><span class="info-label">Hand distance</span><span class="info-value" id="lid-hand-distance">—</span></li>
+          <li><span class="info-label">Last lid movement</span><span class="info-value" id="lid-last-move">—</span></li>
+          <li><span class="info-label">Automatic operation</span><span class="info-value" id="lid-auto">Touchless mode</span></li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2>Live Sensor Readings</h2>
+        <ul class="info-list">
+          <li><span class="info-label">Hand detection distance</span><span class="info-value" id="live-hand">—</span></li>
+          <li><span class="info-label">Garbage distance</span><span class="info-value" id="live-garbage-distance">—</span></li>
+          <li><span class="info-label">Garbage percentage</span><span class="info-value" id="live-percentage">—</span></li>
+          <li><span class="info-label">Latest reading</span><span class="info-value" id="live-timestamp">—</span></li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2>Device Information</h2>
+        <ul class="info-list">
+          <li><span class="info-label">Device ID</span><span class="info-value mono" id="device-id">—</span></li>
+          <li><span class="info-label">Device status</span><span class="info-value"><span class="badge badge-gray" id="device-status">—</span></span></li>
+          <li><span class="info-label">Last communication</span><span class="info-value" id="device-last-seen">—</span></li>
+          <li><span class="info-label">Backend status</span><span class="info-value"><span class="badge badge-gray" id="device-backend">—</span></span></li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="charts">
+      <article class="card chart-card">
+        <h2>Garbage Level Over Time <span class="chart-sub">last 24 h</span></h2>
+        <div class="chart-wrap"><canvas id="chart-level"></canvas></div>
+      </article>
+      <article class="card chart-card">
+        <h2>Garbage Distance Over Time <span class="chart-sub">last 24 h</span></h2>
+        <div class="chart-wrap"><canvas id="chart-distance"></canvas></div>
+      </article>
+      <article class="card chart-card wide">
+        <h2>Historical Garbage Status <span class="chart-sub">last 24 h</span></h2>
+        <div class="chart-wrap"><canvas id="chart-status"></canvas></div>
+      </article>
+    </section>
+
+    <section class="card alerts-card" aria-live="polite">
+      <h2>Alerts <span class="alert-count" id="alert-count">0</span></h2>
+      <ul class="alert-list" id="alert-list">
+        <li class="alert-empty" id="alert-empty">No active alerts. Everything looks good.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Smart Touchless Waste Management System</span>
+    <span class="mono" id="footer-api"></span>
+  </footer>
+
+  <script src="assets/vendor/chart.umd.min.js"></script>
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
