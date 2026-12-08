@@ -37,7 +37,7 @@
 // Configuration (change here if needed)
 // ---------------------------------------------------------------------------
 #define DEVICE_ID              "ESP32-BIN-01"
-#define DEFAULT_BACKEND_URL    "https://smart-waste-backend-a9u8.onrender.com"
+#define DEFAULT_BACKEND_URL    "https://smart-waste-backend-git.onrender.com"
 #define WIFI_SETUP_AP          "WASTE-MANAGEMENT-SETUP"
 
 #define TRIG_PIN               5

@@ -10,7 +10,7 @@
  *   http://localhost:8000/?api=http://localhost:8080
  */
 window.WMS_CONFIG = {
-  API_BASE_URL: "https://smart-waste-backend-a9u8.onrender.com",
+  API_BASE_URL: "https://smart-waste-backend-git.onrender.com",
   DEVICE_ID: "ESP32-BIN-01",
   POLL_INTERVAL_MS: 3000,
   HISTORY_REFRESH_MS: 15000,

@@ -1,11 +1,13 @@
-# Render Blueprint for the Spring Boot backend.
-# Use this if you deploy from a Git repository. The manual/API deployment
-# instructions live in docs/deployment-guide.md.
+# Render Blueprint for the Spring Boot backend (one-click alternative to the
+# API deployment in docs/deployment-guide.md).
 services:
   - type: web
-    name: smart-waste-backend
+    name: smart-waste-backend-git
     runtime: docker
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
     plan: free
+    region: singapore
     healthCheckPath: /api/health
     envVars:
       - key: DATABASE_URL

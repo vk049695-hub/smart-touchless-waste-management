@@ -205,9 +205,13 @@ Env vars can also be replaced later with `PUT /v1/services/<id>/env-vars`.
 
 ### Option C — render.yaml from a Git repo
 
-`backend/render.yaml` is ready if the code is later placed in a Git repository
-(GitHub/GitLab/Bitbucket) — deploy via **Blueprint**. This is only for the
-future owner of the repository; nothing is pushed by the current developer.
+The repo now lives at **https://github.com/vk049695-hub/smart-touchless-waste-management**
+(public), the backend deploys from it automatically on every push to `main`
+(Render service `smart-waste-backend-git`, root directory `backend`), and the
+dashboard publishes to GitHub Pages via `.github/workflows/pages.yml`.
+
+A root-level `render.yaml` (service `smart-waste-backend-git`) is included as a
+Blueprint alternative for re-creating the service from scratch.
 
 ### Verify the deployment
 

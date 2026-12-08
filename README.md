@@ -155,10 +155,10 @@ only**. Step-by-step: [docs/deployment-guide.md](docs/deployment-guide.md).
 |---|---|
 | Backend build & tests | done — 15/15 unit tests, 11/11 API smoke checks (local H2) |
 | Neon database verification | done (2026-12-08) — tables auto-created, rows inserted and read back (ids 1–8), device last_seen tracked; historical data preserved across local + cloud runs |
-| Backend image | done — `docker.io/vijaykumar04695/smart-waste-backend:1.0.0` (public, built via Maven Jib) |
-| Render deployment | done (2026-12-08) — **https://smart-waste-backend-a9u8.onrender.com** (Singapore, free plan, image runtime, health check `/api/health`) |
-| Live API verification | done — 11/11 smoke checks passed against the Render URL against Neon |
-| Frontend verified against real backend | done — live cards, charts, alerts, offline + recovery tested; verified against the Render URL |
+| GitHub repository | **https://github.com/vk049695-hub/smart-touchless-waste-management** (public) |
+| Backend deployment | done (2026-12-08) — **https://smart-waste-backend-git.onrender.com** (Singapore, free plan, built from the GitHub repo on every push to `main`, health check `/api/health`) |
+| Dashboard hosting | done — **https://vk049695-hub.github.io/smart-touchless-waste-management/** (GitHub Pages, deployed by Actions) |
+| Live API verification | done — 11/11 smoke checks passed against the live Render URL against Neon |
 | Firmware compile check | done — compiles for `esp32:esp32:esp32` (core 4.0.0), 93% flash, 16% RAM; default backend URL set to the Render URL |
 | Physical hardware tests | pending (components not connected yet) |
 
